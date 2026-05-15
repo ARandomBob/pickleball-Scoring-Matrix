@@ -698,15 +698,15 @@
   // =================================================
   // STORAGE
   // =================================================
-  async function saveState() {
-    try { await window.storage.set('coed-tournament', JSON.stringify(state)); }
+  function saveState() {
+    try { localStorage.setItem('coed-tournament', JSON.stringify(state)); }
     catch (e) { console.warn('Save failed', e); }
   }
-  async function loadState() {
+  function loadState() {
     try {
-      const r = await window.storage.get('coed-tournament');
-      if (r && r.value) {
-        Object.assign(state, JSON.parse(r.value));
+      const raw = localStorage.getItem('coed-tournament');
+      if (raw) {
+        Object.assign(state, JSON.parse(raw));
         document.getElementById('men').value = state.men.join('\n');
         document.getElementById('women').value = state.women.join('\n');
         document.getElementById('target').value = state.target || 11;
