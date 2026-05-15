@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Coed Pickleball Tournament — 56 Player Mixer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --court: #1a5d3a;
+    --court-dark: #0f3d24;
+    --line: #f3ede0;
+    --ball: #d9e84e;
+    --ink: #14110e;
+    --paper: #f3ede0;
+    --paper-dim: #e8e0cd;
+    --rust: #c8552a;
+    --blue: #2563a8;
+    --pink: #c25584;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 24px 16px 80px;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(217, 232, 78, 0.1) 0%, transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(26, 93, 58, 0.07) 0%, transparent 50%);
+  }
+
+  .wrap { max-width: 1200px; margin: 0 auto; }
+
+  /* ============ HEADER ============ */
+  header {
+    border: 2px solid var(--ink);
+    padding: 24px 28px;
+    background: var(--paper);
+    margin-bottom: 24px;
+    position: relative;
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  header::before {
+    content: "";
+    position: absolute;
+    top: 14px; right: 14px;
+    width: 22px; height: 22px;
+    background: var(--ball);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--court);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 54px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  h1 .accent { color: var(--rust); font-style: italic; }
+  .sub {
+    font-size: 14px;
+    color: var(--ink);
+    opacity: 0.7;
+    max-width: 680px;
+    line-height: 1.5;
+  }
+
+  /* ============ TABS ============ */
+  .tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 20px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    box-shadow: 4px 4px 0 var(--ink);
+    overflow-x: auto;
+  }
+  .tab {
+    flex: 1;
+    padding: 14px 18px;
+    background: var(--paper);
+    border: none;
+    border-right: 2px solid var(--ink);
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--ink);
+    transition: background 0.15s;
+    white-space: nowrap;
+    min-width: 110px;
+  }
+  .tab:last-child { border-right: none; }
+  .tab:hover { background: var(--paper-dim); }
+  .tab.active { background: var(--ink); color: var(--paper); }
+
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ============ PANELS ============ */
+  .panel {
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .panel-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    color: var(--court);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .panel-title::before {
+    content: "";
+    width: 8px; height: 8px;
+    background: var(--ball);
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+  }
+
+  /* ============ INPUTS ============ */
+  label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  textarea, input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  textarea {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 240px;
+    resize: vertical;
+  }
+  textarea:focus, input:focus { outline: 2px solid var(--ball); outline-offset: -2px; }
+
+  .roster-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 640px) { .roster-grid { grid-template-columns: 1fr; } }
+
+  /* ============ BUTTONS ============ */
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  button {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 11px 22px;
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: transform 0.12s, box-shadow 0.12s;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+  button.secondary { background: var(--paper); color: var(--ink); }
+  button.ball { background: var(--ball); color: var(--ink); }
+  button.rust { background: var(--rust); color: var(--paper); }
+
+  /* ============ STATUS BAR ============ */
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 720px) { .status-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat {
+    border: 2px solid var(--ink);
+    padding: 12px 14px;
+    background: var(--paper);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 4px;
+  }
+  .stat-value {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .stat.accent { background: var(--ball); }
+  .stat.dark { background: var(--court); color: var(--line); }
+  .stat.rust { background: var(--rust); color: var(--paper); }
+
+  /* ============ ROUND NAV ============ */
+  .round-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .round-nav .arrow {
+    padding: 8px 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .round-pills {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    flex: 1;
+    justify-content: center;
+  }
+  .pill {
+    padding: 6px 10px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    min-width: 30px;
+    text-align: center;
+    transition: background 0.12s;
+  }
+  .pill:hover { background: var(--paper-dim); }
+  .pill.active { background: var(--ink); color: var(--paper); }
+  .pill.complete { background: var(--ball); }
+  .pill.active.complete { background: var(--court); color: var(--paper); }
+
+  /* ============ ROUND HEADER ============ */
+  .round-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .round-meta h2 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .round-meta .group-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 12px;
+    background: var(--court);
+    color: var(--line);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border: 2px solid var(--ink);
+  }
+  .round-meta .group-tag.b { background: var(--rust); }
+  .round-meta .resting {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    opacity: 0.6;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ============ COURT CARD ============ */
+  .courts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .court-card {
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    box-shadow: 4px 4px 0 var(--ink);
+    display: grid;
+    grid-template-columns: 70px 1fr 140px;
+    align-items: stretch;
+    overflow: hidden;
+    transition: background 0.15s;
+  }
+  .court-card.played { background: var(--paper-dim); }
+
+  @media (max-width: 640px) {
+    .court-card {
+      grid-template-columns: 60px 1fr;
+      grid-template-rows: auto auto;
+    }
+    .court-num { grid-row: 1 / 3; }
+    .court-scoreboard { grid-column: 2; padding: 10px 14px; border-top: 2px dashed var(--ink); }
+  }
+
+  .court-num {
+    background: var(--court);
+    color: var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 8px;
+    text-align: center;
+  }
+  .court-num .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 2px;
+  }
+  .court-num .n {
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .court-teams {
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    justify-content: center;
+  }
+  .team-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+  }
+  .team-row.winner { font-weight: 800; }
+  .team-row.loser { opacity: 0.45; text-decoration: line-through; }
+  .player-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .player-chip .marker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 4px;
+    border: 1px solid var(--ink);
+    line-height: 1;
+    border-radius: 2px;
+  }
+  .player-chip .marker.m { background: var(--blue); color: var(--paper); }
+  .player-chip .marker.w { background: var(--pink); color: var(--paper); }
+  .team-sep {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--rust);
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    margin: 2px 0;
+  }
+
+  .court-scoreboard {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    border-left: 2px dashed var(--ink);
+    justify-content: center;
+    align-items: center;
+  }
+  .court-scoreboard input {
+    width: 56px;
+    padding: 6px;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+  }
+  .court-scoreboard input:focus {
+    outline: none;
+    background: var(--ball);
+  }
+  @media (max-width: 640px) {
+    .court-scoreboard {
+      flex-direction: row;
+      gap: 8px;
+      border-left: none;
+    }
+  }
+
+  /* ============ STANDINGS ============ */
+  .standings-header {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .filter-btn {
+    padding: 8px 14px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .filter-btn:hover { background: var(--paper-dim); }
+  .filter-btn.active { background: var(--ink); color: var(--paper); }
+
+  .standings-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .standings-table th {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 12px;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .standings-table th.num { text-align: center; }
+  .standings-table td {
+    padding: 10px 12px;
+    border-top: 1.5px solid var(--ink);
+    font-size: 14px;
+  }
+  .standings-table td.num {
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+  }
+  .standings-table tr.qualifies {
+    background: var(--ball);
+  }
+  .standings-table tr.qualifies td { font-weight: 700; }
+  .standings-table .rank {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+    width: 44px;
+  }
+  .standings-table .cutoff td {
+    border-top: 3px double var(--ink);
+    background: var(--paper);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rust);
+    font-weight: 700;
+    padding: 6px 12px;
+    text-align: center;
+  }
+  .marker-inline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 4px;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+  .marker-inline.m { background: var(--blue); color: var(--paper); }
+  .marker-inline.w { background: var(--pink); color: var(--paper); }
+
+  /* ============ EMPTY STATE ============ */
+  .empty-state {
+    border: 2px dashed var(--ink);
+    padding: 50px 24px;
+    text-align: center;
+    background: var(--paper);
+  }
+  .empty-state p {
+    font-size: 15px;
+    opacity: 0.65;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .empty-state .ball-icon {
+    width: 40px; height: 40px;
+    background: var(--ball);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    margin: 0 auto 14px;
+  }
+
+  /* ============ SECTION ============ */
+  .section-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 14px;
+  }
+  .section-bar h3 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .section-bar .line {
+    flex: 1;
+    height: 2px;
+    background: var(--ink);
+  }
+  .section-bar .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--court);
+    font-weight: 700;
+  }
+
+  .help-note {
+    background: var(--paper-dim);
+    border: 1.5px dashed var(--ink);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .help-note strong { font-weight: 700; }
+
+  footer {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 2px dashed var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Coed Mixer · 56 Players · 7 Courts</div>
+    <h1>The <span class="accent">Pickle</span> Round</h1>
+    <p class="sub">Mixed doubles with rotating partners. Two groups of 28 alternate on 7 courts across 14 rounds. Each player gets 7 games with 7 different partners. Top 8 men and top 8 women advance to finals.</p>
+  </header>
+
+  <!-- ============ TABS ============ -->
+  <div class="tabs">
+    <button class="tab active" onclick="setView('setup')">⬢ Setup</button>
+    <button class="tab" onclick="setView('schedule')">⬢ Schedule</button>
+    <button class="tab" onclick="setView('standings')">⬢ Standings</button>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- ===========  SETUP VIEW  ===================== -->
+  <!-- ============================================== -->
+  <div class="view active" id="view-setup">
+    <div class="panel">
+      <div class="panel-title">Roster</div>
+      <div class="help-note">
+        <strong>How it works:</strong> Enter 28 men and 28 women (one name per line).
+        Group A = first 14 men + first 14 women. Group B = last 14 men + last 14 women.
+        The two groups alternate on courts — A plays rounds 1, 3, 5, 7, 9, 11, 13 while B rests, then vice versa.
+        Each player gets 7 games with a different mixed partner each round.
+      </div>
+      <div class="roster-grid">
+        <div>
+          <label for="men">Men (28 names)</label>
+          <textarea id="men" placeholder="One name per line..."></textarea>
+        </div>
+        <div>
+          <label for="women">Women (28 names)</label>
+          <textarea id="women" placeholder="One name per line..."></textarea>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="ball" onclick="generateTournament()">⬢ Generate Schedule</button>
+        <button class="secondary" onclick="loadSample()">Load Demo Names</button>
+        <button class="secondary" onclick="resetAll()">Reset Everything</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Settings</div>
+      <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+        <div>
+          <label for="target">Game to (points)</label>
+          <input type="number" id="target" value="11" min="1" max="21"/>
+        </div>
+        <div>
+          <label for="finalistsM">Men Finalists</label>
+          <input type="number" id="finalistsM" value="8" min="1" max="28"/>
+        </div>
+        <div>
+          <label for="finalistsW">Women Finalists</label>
+          <input type="number" id="finalistsW" value="8" min="1" max="28"/>
+        </div>
+        <div>
+          <label>Courts</label>
+          <input type="text" value="7" disabled style="opacity:0.6;"/>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- ===========  SCHEDULE VIEW  ================== -->
+  <!-- ============================================== -->
+  <div class="view" id="view-schedule">
+    <div id="schedule-content">
+      <div class="empty-state">
+        <div class="ball-icon"></div>
+        <p>Go to Setup, enter your 28 men and 28 women, and generate the schedule.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- ===========  STANDINGS VIEW  ================= -->
+  <!-- ============================================== -->
+  <div class="view" id="view-standings">
+    <div id="standings-content">
+      <div class="empty-state">
+        <div class="ball-icon"></div>
+        <p>Standings will appear here once the tournament is generated.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>Coed Pickleball Mixer · Rotating Partners System</footer>
+</div>
+
+<script>
+  // =================================================
+  // STATE
+  // =================================================
+  let state = {
+    men: [],
+    women: [],
+    rounds: [],     // 14 rounds, each: { group: 'A'|'B', matches: [{court, teamA: [m,w], teamB: [m,w], scoreA, scoreB}] }
+    target: 11,
+    finalistsM: 8,
+    finalistsW: 8,
+    currentRound: 0,
+    standingsFilter: 'all'
+  };
+
+  // =================================================
+  // STORAGE
+  // =================================================
+  async function saveState() {
+    try { await window.storage.set('coed-tournament', JSON.stringify(state)); }
+    catch (e) { console.warn('Save failed', e); }
+  }
+  async function loadState() {
+    try {
+      const r = await window.storage.get('coed-tournament');
+      if (r && r.value) {
+        Object.assign(state, JSON.parse(r.value));
+        document.getElementById('men').value = state.men.join('\n');
+        document.getElementById('women').value = state.women.join('\n');
+        document.getElementById('target').value = state.target || 11;
+        document.getElementById('finalistsM').value = state.finalistsM || 8;
+        document.getElementById('finalistsW').value = state.finalistsW || 8;
+        if (state.rounds && state.rounds.length) {
+          renderSchedule();
+          renderStandings();
+        }
+      }
+    } catch (e) { /* no saved state */ }
+  }
+
+  // =================================================
+  // VIEW SWITCHING
+  // =================================================
+  function setView(name) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('view-' + name).classList.add('active');
+  }
+
+  // =================================================
+  // SCHEDULE GENERATION
+  // =================================================
+  // Generate 7 rounds for one group of 14M + 14W
+  function generateGroupRounds(men, women) {
+    const rounds = [];
+    for (let r = 0; r < 7; r++) {
+      // Partner rotation: man i pairs with woman (i+r) mod 14
+      const teams = [];
+      for (let i = 0; i < 14; i++) {
+        teams.push([men[i], women[(i + r) % 14]]);
+      }
+      // Pair teams using circle method, rotated by r for opponent variety
+      const n = 14;
+      const positions = [...Array(n).keys()];
+      const rest = positions.slice(1);
+      const rotated = [positions[0], ...rest.slice(r), ...rest.slice(0, r)];
+      const matches = [];
+      for (let c = 0; c < 7; c++) {
+        matches.push({
+          court: c + 1,
+          teamA: teams[rotated[c]],
+          teamB: teams[rotated[n - 1 - c]],
+          scoreA: '',
+          scoreB: ''
+        });
+      }
+      rounds.push(matches);
+    }
+    return rounds;
+  }
+
+  function generateTournament() {
+    const menRaw = document.getElementById('men').value.trim();
+    const womenRaw = document.getElementById('women').value.trim();
+    const menList = menRaw.split('\n').map(s => s.trim()).filter(Boolean);
+    const womenList = womenRaw.split('\n').map(s => s.trim()).filter(Boolean);
+
+    if (menList.length !== 28 || womenList.length !== 28) {
+      alert(`Need exactly 28 men and 28 women.\n\nYou have ${menList.length} men and ${womenList.length} women.`);
+      return;
+    }
+
+    // Check duplicates
+    const allNames = [...menList, ...womenList].map(n => n.toLowerCase());
+    if (new Set(allNames).size !== 56) {
+      alert('All 56 names must be unique. Please check for duplicates.');
+      return;
+    }
+
+    state.men = menList;
+    state.women = womenList;
+    state.target = parseInt(document.getElementById('target').value) || 11;
+    state.finalistsM = parseInt(document.getElementById('finalistsM').value) || 8;
+    state.finalistsW = parseInt(document.getElementById('finalistsW').value) || 8;
+
+    // Split into two groups
+    const groupA_men = menList.slice(0, 14);
+    const groupA_women = womenList.slice(0, 14);
+    const groupB_men = menList.slice(14, 28);
+    const groupB_women = womenList.slice(14, 28);
+
+    const aRounds = generateGroupRounds(groupA_men, groupA_women);
+    const bRounds = generateGroupRounds(groupB_men, groupB_women);
+
+    // Interleave: A1, B1, A2, B2, ... A7, B7 = 14 rounds total
+    state.rounds = [];
+    for (let i = 0; i < 7; i++) {
+      state.rounds.push({ group: 'A', matches: aRounds[i] });
+      state.rounds.push({ group: 'B', matches: bRounds[i] });
+    }
+
+    state.currentRound = 0;
+    saveState();
+    renderSchedule();
+    renderStandings();
+    // Switch to schedule view
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.tab')[1].classList.add('active');
+    document.getElementById('view-schedule').classList.add('active');
+  }
+
+  function loadSample() {
+    const men = Array.from({length: 28}, (_, i) => `Man ${String(i+1).padStart(2,'0')}`);
+    const women = Array.from({length: 28}, (_, i) => `Woman ${String(i+1).padStart(2,'0')}`);
+    document.getElementById('men').value = men.join('\n');
+    document.getElementById('women').value = women.join('\n');
+  }
+
+  function resetAll() {
+    if (!confirm('Reset everything? This clears all scores and the roster.')) return;
+    state = { men: [], women: [], rounds: [], target: 11, finalistsM: 8, finalistsW: 8, currentRound: 0, standingsFilter: 'all' };
+    document.getElementById('men').value = '';
+    document.getElementById('women').value = '';
+    document.getElementById('target').value = '11';
+    document.getElementById('finalistsM').value = '8';
+    document.getElementById('finalistsW').value = '8';
+    saveState();
+    renderSchedule();
+    renderStandings();
+  }
+
+  // =================================================
+  // SCORE UPDATE
+  // =================================================
+  function updateScore(roundIdx, matchIdx, which, val) {
+    const v = val === '' ? '' : Math.max(0, parseInt(val) || 0);
+    const m = state.rounds[roundIdx].matches[matchIdx];
+    if (which === 'a') m.scoreA = v;
+    else m.scoreB = v;
+    saveState();
+    // Update visuals
+    updateCourtCardStyling(roundIdx, matchIdx);
+    updateRoundPills();
+    renderStandings();
+  }
+
+  function isMatchComplete(m) {
+    return m.scoreA !== '' && m.scoreB !== '' && m.scoreA !== m.scoreB;
+  }
+
+  function updateCourtCardStyling(roundIdx, matchIdx) {
+    const card = document.querySelector(`.court-card[data-round="${roundIdx}"][data-match="${matchIdx}"]`);
+    if (!card) return;
+    const m = state.rounds[roundIdx].matches[matchIdx];
+    const rows = card.querySelectorAll('.team-row');
+    rows[0].classList.remove('winner', 'loser');
+    rows[1].classList.remove('winner', 'loser');
+    card.classList.remove('played');
+    if (isMatchComplete(m)) {
+      card.classList.add('played');
+      if (m.scoreA > m.scoreB) { rows[0].classList.add('winner'); rows[1].classList.add('loser'); }
+      else { rows[1].classList.add('winner'); rows[0].classList.add('loser'); }
+    }
+  }
+
+  function updateRoundPills() {
+    const pills = document.querySelectorAll('.pill');
+    pills.forEach((pill, idx) => {
+      const allDone = state.rounds[idx].matches.every(isMatchComplete);
+      pill.classList.toggle('complete', allDone);
+    });
+  }
+
+  // =================================================
+  // STANDINGS CALCULATION
+  // =================================================
+  function calcStandings() {
+    const stats = {};
+    state.men.forEach(p => stats[p] = { name: p, gender: 'M', w: 0, l: 0, gp: 0, pf: 0, pa: 0 });
+    state.women.forEach(p => stats[p] = { name: p, gender: 'W', w: 0, l: 0, gp: 0, pf: 0, pa: 0 });
+
+    state.rounds.forEach(rd => {
+      rd.matches.forEach(m => {
+        if (!isMatchComplete(m)) return;
+        const teamAPlayers = m.teamA;
+        const teamBPlayers = m.teamB;
+        const aWins = m.scoreA > m.scoreB;
+        teamAPlayers.forEach(p => {
+          if (!stats[p]) return;
+          stats[p].gp++;
+          stats[p].pf += m.scoreA;
+          stats[p].pa += m.scoreB;
+          if (aWins) stats[p].w++; else stats[p].l++;
+        });
+        teamBPlayers.forEach(p => {
+          if (!stats[p]) return;
+          stats[p].gp++;
+          stats[p].pf += m.scoreB;
+          stats[p].pa += m.scoreA;
+          if (!aWins) stats[p].w++; else stats[p].l++;
+        });
+      });
+    });
+
+    return Object.values(stats).sort((x, y) => {
+      if (y.w !== x.w) return y.w - x.w;
+      const xDiff = x.pf - x.pa, yDiff = y.pf - y.pa;
+      if (yDiff !== xDiff) return yDiff - xDiff;
+      return y.pf - x.pf;
+    });
+  }
+
+  // =================================================
+  // RENDERING
+  // =================================================
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[c]));
+  }
+
+  function playerChip(name, gender) {
+    return `<span class="player-chip"><span class="marker ${gender.toLowerCase()}">${gender}</span>${escapeHtml(name)}</span>`;
+  }
+
+  function genderOf(name) {
+    return state.men.includes(name) ? 'M' : 'W';
+  }
+
+  function renderSchedule() {
+    const area = document.getElementById('schedule-content');
+    if (!state.rounds.length) {
+      area.innerHTML = `<div class="empty-state"><div class="ball-icon"></div><p>Go to Setup, enter your 28 men and 28 women, and generate the schedule.</p></div>`;
+      return;
+    }
+
+    const rIdx = state.currentRound;
+    const round = state.rounds[rIdx];
+    const totalMatches = state.rounds.reduce((s, r) => s + r.matches.length, 0);
+    const totalPlayed = state.rounds.reduce((s, r) => s + r.matches.filter(isMatchComplete).length, 0);
+    const restingGroup = round.group === 'A' ? 'B' : 'A';
+
+    // Stats bar
+    let html = `
+      <div class="status-grid">
+        <div class="stat"><div class="stat-label">Round</div><div class="stat-value">${rIdx + 1}/14</div></div>
+        <div class="stat accent"><div class="stat-label">Active</div><div class="stat-value">Group ${round.group}</div></div>
+        <div class="stat"><div class="stat-label">Resting</div><div class="stat-value">Group ${restingGroup}</div></div>
+        <div class="stat dark"><div class="stat-label">Played</div><div class="stat-value">${totalPlayed}/${totalMatches}</div></div>
+        <div class="stat rust"><div class="stat-label">Game To</div><div class="stat-value">${state.target}</div></div>
+      </div>
+    `;
+
+    // Round nav
+    html += `<div class="round-nav">
+      <button class="arrow secondary" onclick="goToRound(${Math.max(0, rIdx - 1)})" ${rIdx === 0 ? 'disabled' : ''}>◀ Prev</button>
+      <div class="round-pills">`;
+    for (let i = 0; i < state.rounds.length; i++) {
+      const isActive = i === rIdx;
+      const allDone = state.rounds[i].matches.every(isMatchComplete);
+      html += `<div class="pill ${isActive ? 'active' : ''} ${allDone ? 'complete' : ''}" onclick="goToRound(${i})">${i + 1}</div>`;
+    }
+    html += `</div>
+      <button class="arrow secondary" onclick="goToRound(${Math.min(state.rounds.length - 1, rIdx + 1)})" ${rIdx === state.rounds.length - 1 ? 'disabled' : ''}>Next ▶</button>
+    </div>`;
+
+    // Round meta
+    html += `<div class="round-meta">
+      <h2>Round ${String(rIdx + 1).padStart(2, '0')}</h2>
+      <span class="group-tag ${round.group === 'B' ? 'b' : ''}">Group ${round.group} on Court</span>
+      <span class="resting">Group ${restingGroup} resting</span>
+    </div>`;
+
+    // Courts
+    html += `<div class="courts">`;
+    round.matches.forEach((m, mIdx) => {
+      const complete = isMatchComplete(m);
+      const aWin = complete && m.scoreA > m.scoreB;
+      const bWin = complete && m.scoreB > m.scoreA;
+      html += `
+        <div class="court-card ${complete ? 'played' : ''}" data-round="${rIdx}" data-match="${mIdx}">
+          <div class="court-num">
+            <span class="label">Court</span>
+            <span class="n">${m.court}</span>
+          </div>
+          <div class="court-teams">
+            <div class="team-row ${aWin ? 'winner' : ''} ${bWin ? 'loser' : ''}">
+              ${playerChip(m.teamA[0], 'M')} <span style="opacity:0.5;">+</span> ${playerChip(m.teamA[1], 'W')}
+            </div>
+            <div class="team-sep">VS</div>
+            <div class="team-row ${bWin ? 'winner' : ''} ${aWin ? 'loser' : ''}">
+              ${playerChip(m.teamB[0], 'M')} <span style="opacity:0.5;">+</span> ${playerChip(m.teamB[1], 'W')}
+            </div>
+          </div>
+          <div class="court-scoreboard">
+            <input type="number" min="0" value="${m.scoreA}"
+              onchange="updateScore(${rIdx}, ${mIdx}, 'a', this.value)"
+              aria-label="Team A score"/>
+            <input type="number" min="0" value="${m.scoreB}"
+              onchange="updateScore(${rIdx}, ${mIdx}, 'b', this.value)"
+              aria-label="Team B score"/>
+          </div>
+        </div>`;
+    });
+    html += `</div>`;
+
+    area.innerHTML = html;
+  }
+
+  function goToRound(idx) {
+    state.currentRound = idx;
+    saveState();
+    renderSchedule();
+  }
+
+  function setStandingsFilter(f) {
+    state.standingsFilter = f;
+    saveState();
+    renderStandings();
+  }
+
+  function renderStandings() {
+    const area = document.getElementById('standings-content');
+    if (!state.rounds.length) {
+      area.innerHTML = `<div class="empty-state"><div class="ball-icon"></div><p>Standings will appear here once the tournament is generated.</p></div>`;
+      return;
+    }
+
+    const allRows = calcStandings();
+    const menRows = allRows.filter(r => r.gender === 'M');
+    const womenRows = allRows.filter(r => r.gender === 'W');
+    const cutoffM = state.finalistsM || 8;
+    const cutoffW = state.finalistsW || 8;
+
+    // Build a set of qualifier names (top N per gender)
+    const qualifiers = new Set([
+      ...menRows.slice(0, cutoffM).map(r => r.name),
+      ...womenRows.slice(0, cutoffW).map(r => r.name)
+    ]);
+
+    const filter = state.standingsFilter || 'all';
+    let rows;
+    if (filter === 'men') rows = menRows;
+    else if (filter === 'women') rows = womenRows;
+    else rows = allRows;
+
+    rows = rows.map((r, i) => ({ ...r, displayRank: i + 1 }));
+
+    const totalMatches = state.rounds.reduce((s, r) => s + r.matches.length, 0);
+    const played = state.rounds.reduce((s, r) => s + r.matches.filter(isMatchComplete).length, 0);
+
+    let html = `
+      <div class="status-grid">
+        <div class="stat"><div class="stat-label">Players</div><div class="stat-value">56</div></div>
+        <div class="stat accent"><div class="stat-label">Finalists</div><div class="stat-value">${cutoffM}M+${cutoffW}W</div></div>
+        <div class="stat"><div class="stat-label">Matches</div><div class="stat-value">${played}/${totalMatches}</div></div>
+        <div class="stat dark"><div class="stat-label">Rounds Done</div><div class="stat-value">${state.rounds.filter(r => r.matches.every(isMatchComplete)).length}/14</div></div>
+        <div class="stat rust"><div class="stat-label">Progress</div><div class="stat-value">${totalMatches ? Math.round(played/totalMatches*100) : 0}%</div></div>
+      </div>
+      <div class="standings-header">
+        <button class="filter-btn ${filter === 'all' ? 'active' : ''}" onclick="setStandingsFilter('all')">All Players</button>
+        <button class="filter-btn ${filter === 'men' ? 'active' : ''}" onclick="setStandingsFilter('men')">Men Only</button>
+        <button class="filter-btn ${filter === 'women' ? 'active' : ''}" onclick="setStandingsFilter('women')">Women Only</button>
+      </div>
+      <table class="standings-table">
+        <thead>
+          <tr>
+            <th class="num">Rank</th>
+            <th>Player</th>
+            <th class="num">W</th>
+            <th class="num">L</th>
+            <th class="num">GP</th>
+            <th class="num">PF</th>
+            <th class="num">PA</th>
+            <th class="num">+/−</th>
+          </tr>
+        </thead>
+        <tbody>`;
+
+    // Determine where to draw cutoff lines based on filter
+    // - "men" filter: line after cutoffM
+    // - "women" filter: line after cutoffW
+    // - "all" filter: no single line (qualifiers are per-gender), highlight only
+    rows.forEach((r, i) => {
+      const diff = r.pf - r.pa;
+      const qualifies = qualifiers.has(r.name);
+
+      // Insert cutoff divider in single-gender views
+      if (filter === 'men' && i === cutoffM) {
+        html += `<tr class="cutoff"><td colspan="8">— Men's Finals Cutoff (Top ${cutoffM}) —</td></tr>`;
+      }
+      if (filter === 'women' && i === cutoffW) {
+        html += `<tr class="cutoff"><td colspan="8">— Women's Finals Cutoff (Top ${cutoffW}) —</td></tr>`;
+      }
+
+      html += `<tr class="${qualifies ? 'qualifies' : ''}">
+        <td class="num rank">${r.displayRank}</td>
+        <td><span class="marker-inline ${r.gender.toLowerCase()}">${r.gender}</span>${escapeHtml(r.name)}</td>
+        <td class="num">${r.w}</td>
+        <td class="num">${r.l}</td>
+        <td class="num">${r.gp}</td>
+        <td class="num">${r.pf}</td>
+        <td class="num">${r.pa}</td>
+        <td class="num">${diff > 0 ? '+' + diff : diff}</td>
+      </tr>`;
+    });
+    html += `</tbody></table>`;
+
+    html += `<div class="section-bar">
+      <span class="num">·</span>
+      <h3>Tiebreakers</h3>
+      <div class="line"></div>
+    </div>
+    <div class="help-note">
+      Players are ranked by: <strong>(1)</strong> total wins, <strong>(2)</strong> point differential (PF − PA), <strong>(3)</strong> total points scored.
+      <strong>GP</strong> = games played, <strong>PF</strong> = points for, <strong>PA</strong> = points against.
+      Top <strong>${cutoffM} men</strong> and top <strong>${cutoffW} women</strong> (highlighted in yellow) advance to finals — ${cutoffM + cutoffW} finalists total.
+    </div>`;
+
+    area.innerHTML = html;
+  }
+
+  // =================================================
+  // INIT
+  // =================================================
+  loadState();
+</script>
+</body>
+</html>
